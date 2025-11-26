@@ -1,5 +1,8 @@
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
+import ClerkHost from './clerk/ClerkHost'
+import Provider from "./provier";
+import { Toaster } from "sonner";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -17,13 +20,34 @@ export const metadata = {
 };
 
 export default function RootLayout({ children }) {
+  const clerkConfigured = !!(
+    process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY ||
+    process.env.NEXT_PUBLIC_CLERK_FRONTEND_API
+  );
+
+  if (!clerkConfigured) {
+    console.warn(
+      'Clerk not configured: set NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY or NEXT_PUBLIC_CLERK_FRONTEND_API to enable Clerk authentication.'
+    );
+
+    return (
+      <html lang="en">
+        <body className={`${geistSans.variable} ${geistMono.variable} antialiased`}>
+          <Provider>{children}</Provider>
+          <Toaster />
+        </body>
+      </html>
+    );
+  }
+
   return (
-    <html lang="en">
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
-      >
-        {children}
-      </body>
-    </html>
+    <ClerkHost enabled={clerkConfigured}>
+      <html lang="en">
+        <body className={`${geistSans.variable} ${geistMono.variable} antialiased`}>
+          <Provider>{children}</Provider>
+          <Toaster />
+        </body>
+      </html>
+    </ClerkHost>
   );
 }
