@@ -82,10 +82,10 @@ function CourseInfo({ course, ViewCourse}) {
             )}
           </Button>
         ) : (
-          <Link href={`/workspace/course/${course?.cid}`}>
-            :<Link href={'/course/'+course?.cid}><Button className="w-full flex items-center justify-center gap-2 px-4 py-3 bg-slate-900 text-white hover:bg-slate-800 rounded-lg">
+          <Link href={'/course/'+course?.cid}>
+            <Button className="w-full flex items-center justify-center gap-2 px-4 py-3 bg-slate-900 text-white hover:bg-slate-800 rounded-lg">
               <PlayCircle className="w-4 h-4"/> Continue Learning
-            </Button></Link>
+            </Button>
           </Link>
         )}
       </div>

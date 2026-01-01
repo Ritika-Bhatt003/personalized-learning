@@ -12,7 +12,15 @@ function EnrollCourseCard({ course, enrollment }) {
   const enrolled = Boolean(enrollment);
 
   const calculatePerProgress = () => {
-    return (enrollment?.completedChapters?.length ?? 0) / (course?.courseContent?.length || chapters) * 100;
+    const completed = Array.isArray(enrollment?.completedChapters)
+      ? enrollment.completedChapters.length
+      : 0;
+
+    const total = course?.courseContent?.length || chapters || 0;
+    if (!total) return 0;
+
+    const percent = (completed / total) * 100;
+    return Math.min(100, Math.round(percent));
   }
 
   return (

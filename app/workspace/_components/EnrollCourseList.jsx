@@ -21,7 +21,11 @@ function EnrollCourseList() {
       <h2 className='font-bold text-xl'>Continue Learning your Courses</h2>
       <div className='grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 xl:grid-cols-3 gap-4'>
       {enrolledCoursesList?.map((course, index)=>(
-          <EnrollCourseCard course={course?.courses} enrollment={course?.enrollCourse} key={course?.courses?.cid || index} />
+          <EnrollCourseCard
+            course={course?.courses}
+            enrollment={course?.enrollCourses}
+            key={course?.courses?.cid || index}
+          />
       ))}
       </div>
     </div>
