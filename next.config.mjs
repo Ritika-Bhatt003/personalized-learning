@@ -1,8 +1,12 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-    images: {
-        domains:['firebasestorage.googleapis.com'],
-    }
+  reactStrictMode: true,
+  images: {
+    domains: [
+      'firebasestorage.googleapis.com', // existing domain
+      'placehold.co',                    // add this for placeholder images
+    ],
+  },
 };
 
 export default nextConfig;
